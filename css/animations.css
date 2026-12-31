@@ -1,0 +1,107 @@
+/* ==========================================================================
+   MOTION — keyframes & reduced-motion behaviour
+   ========================================================================== */
+
+@keyframes driftA {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(-5vw, 5vh, 0) scale(1.08); }
+}
+@keyframes driftB {
+  from { transform: translate3d(0, 0, 0) scale(1.04); }
+  to   { transform: translate3d(6vw, -5vh, 0) scale(1); }
+}
+
+@keyframes sceneIn {
+  from { opacity: 0; transform: translate3d(0, 22px, 0); filter: blur(6px); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+}
+@keyframes sceneOut {
+  from { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+  to   { opacity: 0; transform: translate3d(0, -14px, 0); filter: blur(5px); }
+}
+
+@keyframes sealPulse {
+  0%   { transform: scale(1); opacity: 0.85; }
+  70%  { transform: scale(1.38); opacity: 0; }
+  100% { transform: scale(1.38); opacity: 0; }
+}
+@keyframes hintPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(214, 184, 140, 0.5); }
+  70%  { box-shadow: 0 0 0 9px rgba(214, 184, 140, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(214, 184, 140, 0); }
+}
+
+@keyframes starFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-8px) rotate(3deg); }
+}
+@keyframes auraPulse {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50%      { transform: scale(1.16); opacity: 0.3; }
+}
+@keyframes sparkFly {
+  0%   { opacity: 0; transform: translate(0, 0) scale(0.6); }
+  15%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx, 26px), var(--dy, -34px)) scale(1.5); }
+}
+
+@keyframes lineIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes btnRise {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes sparkTwinkle {
+  0%, 100% { opacity: 0.45; transform: scale(0.86) rotate(0deg); }
+  50%      { opacity: 1; transform: scale(1.12) rotate(18deg); }
+}
+
+@keyframes filmSweep {
+  0%   { transform: translateX(-62%); opacity: 0; }
+  18%  { opacity: 1; }
+  82%  { opacity: 1; }
+  100% { transform: translateX(62%); opacity: 0; }
+}
+@keyframes filmProgress {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.3; }
+}
+
+@keyframes revealUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes confettiFall {
+  0%   { opacity: 0; transform: translate3d(0, -10vh, 0) rotate(0deg); }
+  8%   { opacity: 0.9; }
+  82%  { opacity: 0.75; }
+  100% { opacity: 0; transform: translate3d(var(--drift), 115vh, 0) rotate(var(--rot)); }
+}
+
+/* ---------- Reduced motion ------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .ambient::before, .ambient::after { animation: none !important; }
+  .scene.is-active, .scene.is-leaving { animation: none !important; }
+  .reveal__inner > * { opacity: 1; transform: none; }
+  .confetti-layer { display: none; }
+  .star svg { animation: none !important; }
+  .mem-card, .mem-card:hover { transform: rotate(var(--tilt, -1.4deg)); }
+  .btn--primary:hover, .btn--wish:hover, .btn--ghost:hover { transform: none; }
+  .film__frame.is-playing .film__poster { transform: none; }
+  .film__frame.is-playing.is-placeholder .film__sweep { display: none; }
+  .film__frame.is-playing.is-placeholder .film__progress span { animation: none !important; transform: scaleX(1); }
+}

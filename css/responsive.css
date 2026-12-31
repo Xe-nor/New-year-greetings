@@ -1,0 +1,160 @@
+/* ==========================================================================
+   ENHANCEMENTS — tablet (721px+) and desktop (941px+)
+   --------------------------------------------------------------------------
+   The site is MOBILE-FIRST: base.css, scenes.css and scenes-2.css hold the
+   phone layout on their own. Nothing in this file is required for the site
+   to work — each block below only adds room, larger type and side-by-side
+   layouts once the screen is wide enough.
+   ========================================================================== */
+
+/* ---------- 721px and up · large phones, tablets ------------------------- */
+
+@media (min-width: 721px) {
+  :root { --topbar-h: calc(76px + env(safe-area-inset-top)); }
+
+  .topbar { padding: 0 clamp(18px, 3.6vw, 46px); }
+  .back-btn { gap: 8px; padding: 10px 14px 10px 10px; font-size: 0.64rem; letter-spacing: 0.2em; }
+  .brand { font-size: 0.66rem; letter-spacing: 0.28em; }
+  .step-count { font-size: 0.66rem; letter-spacing: 0.18em; gap: 6px; }
+  #stepCurrent { font-size: 0.78rem; }
+  .progress { gap: 10px; }
+  .progress__step.is-current { width: 26px; }
+
+  .scene { padding: calc(var(--topbar-h) + 54px) clamp(22px, 5vw, 56px) 72px; }
+
+  .eyebrow { gap: 14px; margin-bottom: 22px; font-size: 0.66rem; letter-spacing: 0.26em; }
+  .eyebrow > span:first-child, .eyebrow > span:last-child { width: 30px; }
+  .eyebrow--left > span:first-child { width: 36px; }
+  .display { font-size: clamp(2.8rem, 5.6vw, 5.2rem); line-height: 0.98; }
+  .lede { margin-top: 24px; font-size: clamp(0.97rem, 1.25vw, 1.07rem); line-height: 1.82; }
+  .body { font-size: 0.99rem; line-height: 1.85; }
+  .btn { min-height: 52px; padding: 4px 26px; font-size: 0.67rem; letter-spacing: 0.2em; }
+  .btn--wish { min-height: 60px; padding: 6px 34px; font-size: 0.7rem; letter-spacing: 0.24em; }
+
+  /* cover */
+  .scene--cover { padding-top: calc(var(--topbar-h) + 46px); padding-bottom: 64px; }
+  .cover__title-top { font-size: clamp(2.2rem, 5vw, 4.5rem); }
+  .cover__name { font-size: clamp(4.1rem, 11vw, 8.8rem); }
+  .cover__subtitle { max-width: 56ch; margin-top: 26px; font-size: clamp(0.95rem, 1.25vw, 1.06rem); line-height: 1.8; }
+  .envelope-wrap { width: min(330px, 74vw); margin-top: clamp(26px, 5vh, 48px); }
+  .seal { width: 78px; height: 78px; }
+  .seal__monogram { font-size: 2rem; }
+  .seal__spark { bottom: 11px; }
+  .cover__hint { margin-top: 18px; font-size: 0.64rem; letter-spacing: 0.24em; }
+
+  /* stars */
+  .starritual { margin-top: clamp(8px, 1.5vh, 20px); }
+  .starritual__sky { height: clamp(200px, 26vh, 252px); }
+  .star--1 { left: 13%; top: 63%; width: 58px; height: 58px; }
+  .star--2 { left: 50%; top: 31%; width: 86px; height: 86px; }
+  .star--3 { left: 87%; top: 59%; width: 62px; height: 62px; }
+  .starritual__panel { min-height: 122px; margin-top: 6px; gap: 10px; }
+  .starritual__line { font-size: clamp(1.3rem, 2.3vw, 1.72rem); }
+  .starritual__complete { font-size: 0.86rem; }
+  .scene__actions { margin-top: 14px; }
+
+  /* memories — three columns of polaroids */
+  .memory-wall__head { margin-bottom: 34px; }
+  .memory-wall__head .display { font-size: clamp(2.5rem, 5.6vw, 3.6rem); }
+  .memory-wall__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; padding-top: 14px; }
+  .memory-wall__note { display: none; }        /* the 3- and 4-column grids fill naturally */
+  .mem-card { padding: 9px 9px 0; }
+  .mem-card__tape { top: -13px; width: 84px; height: 26px; }
+  .mem-card__caption { min-height: 50px; padding: 11px 7px 12px; font-size: 1.12rem; }
+  .mem-card--wide .mem-card__caption { min-height: 58px; padding: 13px 10px 14px; font-size: 1.3rem; }
+  .memory-wall__actions { margin-top: 46px; }
+  .memory-wall__actions .btn { width: auto; max-width: none; }
+
+  /* lightbox */
+  .lightbox__card { padding: 11px 11px 0; }
+  .lightbox__photo { max-height: 60vh; }
+  .lightbox__copy { padding: 18px 12px 20px; }
+  .lightbox__title { font-size: 1.8rem; }
+  .lightbox__caption { font-size: 0.92rem; }
+
+  /* video — still stacked, just roomier */
+  .film { gap: 28px; }
+  .film__copy .display { font-size: clamp(2.5rem, 5.6vw, 3.6rem); }
+  .film__visual { max-width: 420px; }
+  .film__note { padding: 15px 18px; }
+  .film__note p { font-size: 1.22rem; }
+  .film__actions { margin-top: 22px; }
+  .film__label { left: 16px; top: 16px; padding: 8px 12px; font-size: 0.58rem; letter-spacing: 0.2em; }
+  .film__now { right: 16px; top: 16px; font-size: 0.58rem; letter-spacing: 0.2em; }
+  .film__frame.is-playing:not(.is-placeholder) .film__now { top: 58px; }
+  .film__play { gap: 14px; }
+  .film__play-icon { width: 78px; height: 78px; }
+  .film__play-icon svg { width: 23px; height: 23px; }
+  .film__play-text { font-size: 0.62rem; letter-spacing: 0.24em; }
+  .film__replay { right: 16px; top: 16px; min-height: 38px; padding: 4px 15px 4px 12px; font-size: 0.58rem; }
+  .film__devnote { margin-top: 22px; }
+
+  /* letter */
+  .letter { padding: 36px 32px 30px; }
+  .letter::before { inset: 9px; }
+  .letter__title { font-size: clamp(2.3rem, 4.6vw, 3.9rem); }
+  .letter__salutation { margin-top: 26px; font-size: clamp(1.55rem, 2.4vw, 2rem); }
+  .letter__body { margin-top: 16px; gap: 16px; }
+  .letter__body p { font-size: clamp(0.96rem, 1.15vw, 1.04rem); line-height: 1.9; }
+  .letter__signoff { margin-top: 28px; }
+  .letter__signature { font-size: clamp(1.8rem, 3.1vw, 2.5rem); }
+  .letter__ps { margin-top: 26px; padding-top: 18px; font-size: 1.08rem; }
+  .finale__cta { margin-top: 30px; gap: 16px; }
+  .finale__prompt { font-size: 0.9rem; }
+
+  /* reveal */
+  .reveal { padding: calc(var(--topbar-h) + 24px) 24px 48px; }
+  .reveal__title { font-size: clamp(3.1rem, 8.2vw, 7.6rem); }
+  .reveal__wish { margin-top: 28px; font-size: clamp(1.3rem, 2.3vw, 1.75rem); }
+  .reveal__signature { margin-top: 18px; }
+  .reveal .btn--ghost { margin-top: 36px; }
+}
+
+/* ---------- 941px and up · desktop --------------------------------------- */
+
+@media (min-width: 941px) {
+  /* 03 · memories — four-column wall, packed tightly */
+  .memory-wall__head { max-width: 720px; margin-bottom: 40px; }
+  .memory-wall__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-flow: dense; gap: 38px 28px; }
+  .mem-card__caption { font-size: 1.16rem; }
+  .mem-card--wide .mem-card__caption { font-size: 1.34rem; }
+
+  /* 04 · video — copy and note in the left column, frame on the right */
+  .film {
+    grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+    grid-template-areas: "copy visual" "after visual";
+    column-gap: clamp(36px, 5.5vw, 76px);
+    row-gap: 0; align-items: start;
+  }
+  .film__copy { max-width: 450px; align-self: end; }
+  .film__copy .display { font-size: clamp(2.5rem, 4.5vw, 4.2rem); }
+  .film__after { max-width: 450px; align-self: start; padding-top: 24px; }
+  .film__visual { max-width: 420px; margin: 0; justify-self: center; align-self: center; }
+  .film__frame::before { display: block; }
+  .film__screen { border-radius: 14px; }
+
+  /* 05 · letter */
+  .letter { padding: clamp(36px, 5.2vw, 64px) clamp(26px, 6vw, 76px) clamp(32px, 4.4vw, 52px); }
+  .letter::after { display: block; }
+  .letter__salutation { margin-top: 30px; }
+}
+
+/* ---------- Short laptop viewports (desktop widths, ≤900px tall) --------- */
+
+@media (min-width: 941px) and (max-height: 900px) {
+  .scene { padding-top: calc(var(--topbar-h) + 30px); padding-bottom: 36px; }
+  .scene--cover { padding-top: calc(var(--topbar-h) + 26px); padding-bottom: 36px; }
+  .cover__name { font-size: clamp(3.6rem, 8.4vw, 7rem); }
+  .cover__subtitle { margin-top: 16px; }
+  .envelope-wrap { width: min(292px, 74vw); margin-top: 22px; }
+  .starritual__sky { height: 190px; }
+  .starritual__panel { min-height: 104px; }
+  .memory-wall__head { margin-bottom: 28px; }
+  .memory-wall__grid { gap: 32px 26px; }
+  .film__visual { max-width: 360px; }
+  .film__after { padding-top: 18px; }
+  .film__actions { margin-top: 18px; }
+  .letter { padding-top: 38px; padding-bottom: 34px; }
+  .letter__salutation { margin-top: 22px; }
+  .finale__cta { margin-top: 20px; gap: 12px; }
+}

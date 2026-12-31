@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070a12">
+  <meta name="description" content="A little New Year's letter, made by hand.">
+  <title>A Little New Year's Letter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/scenes.css">
+  <link rel="stylesheet" href="css/scenes-2.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <button class="back-btn" id="backBtn" type="button" aria-label="Go back to the previous chapter" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+      <span>Back</span>
+    </button>
+    <div class="brand"><span data-bind="meta.brand"></span></div>
+    <div class="step-count" aria-hidden="true"><span id="stepCurrent">01</span><span class="step-sep">/</span><span id="stepTotal">05</span></div>
+  </header>
+  <nav class="progress" id="progress" aria-label="Story progress"></nav>
+
+  <main class="stage" id="stage">
+
+    <!-- 01 · COVER -->
+    <section class="scene scene--cover" id="scene-cover" data-scene="cover" aria-labelledby="cover-title">
+      <div class="cover__inner">
+        <p class="eyebrow"><span></span><span data-bind="cover.eyebrow"></span><span></span></p>
+        <h1 class="cover__title" id="cover-title" tabindex="-1">
+          <span class="cover__title-top" data-bind="cover.titleTop"></span>
+          <span class="cover__name" data-bind="herName"></span>
+        </h1>
+        <p class="cover__subtitle" data-bind="cover.subtitle"></p>
+
+        <div class="envelope-wrap" id="envelopeWrap">
+          <div class="envelope" aria-hidden="true">
+            <div class="envelope__back"></div>
+            <div class="envelope__letter">
+              <span class="letter-mark">✦</span>
+              <span class="letter-line"></span>
+              <span class="letter-line letter-line--short"></span>
+            </div>
+            <div class="envelope__front"></div>
+            <div class="envelope__flap"></div>
+          </div>
+          <button class="seal" id="openLetterBtn" type="button" aria-label="Open your New Year's letter">
+            <span class="seal__monogram" id="sealMonogram">N</span>
+            <span class="seal__spark" aria-hidden="true">✦</span>
+          </button>
+        </div>
+
+        <p class="cover__hint" id="coverHint"><span class="hint-dot" aria-hidden="true"></span><span data-bind="cover.hint"></span></p>
+      </div>
+    </section>
+
+    <!-- 02 · STARS -->
+    <section class="scene scene--stars" id="scene-stars" data-scene="stars" aria-labelledby="stars-title" hidden>
+      <div class="scene__head scene__head--center">
+        <p class="eyebrow"><span></span><span data-bind="stars.eyebrow"></span><span></span></p>
+        <h2 class="display" id="stars-title" tabindex="-1"><span data-bind="stars.title"></span> <em data-bind="stars.titleAccent"></em></h2>
+        <p class="lede" data-bind="stars.intro"></p>
+      </div>
+
+      <div class="starritual" id="starRitual">
+        <div class="starritual__sky" id="starField" role="group" aria-label="Three stars to light">
+          <svg class="starritual__lines" viewBox="0 0 640 240" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M83 152 C 152 144, 236 78, 320 74 S 490 132, 557 141"/>
+            <circle cx="83" cy="152" r="2.5"/><circle cx="320" cy="74" r="2.5"/><circle cx="557" cy="141" r="2.5"/>
+          </svg>
+        </div>
+        <div class="starritual__panel">
+          <p class="starritual__count"><span id="starCount">0</span><span class="starritual__of" data-bind="stars.countLabel"></span></p>
+          <p class="starritual__line" id="starLine" data-bind="stars.tapHint"></p>
+          <p class="starritual__complete" id="starComplete" hidden data-bind="stars.completeLine"></p>
+        </div>
+      </div>
+
+      <div class="scene__actions">
+        <button class="btn btn--primary btn--rise" id="starsContinue" type="button" hidden>
+          <span data-bind="stars.button"></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- 03 · MEMORIES -->
+    <section class="scene scene--memories" id="scene-memories" data-scene="memories" aria-labelledby="memories-title" hidden>
+      <div class="memory-wall">
+        <div class="memory-wall__head">
+          <p class="eyebrow eyebrow--left"><span></span><span data-bind="memories.eyebrow"></span><span></span></p>
+          <h2 class="display display--left" id="memories-title" tabindex="-1"><span data-bind="memories.title"></span> <em data-bind="memories.titleAccent"></em></h2>
+          <p class="lede" data-bind="memories.intro"></p>
+        </div>
+        <!-- Polaroids are built from content.js → memories.items -->
+        <div class="memory-wall__grid" id="memoryGrid"></div>
+        <div class="memory-wall__actions">
+          <button class="btn btn--primary" id="memoriesContinue" type="button">
+            <span data-bind="memories.button"></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · VIDEO -->
+    <section class="scene scene--video" id="scene-video" data-scene="video" aria-labelledby="video-title" hidden>
+      <div class="film">
+        <div class="film__copy">
+          <p class="eyebrow eyebrow--left"><span></span><span data-bind="video.eyebrow"></span><span></span></p>
+          <h2 class="display display--left" id="video-title" tabindex="-1"><span data-bind="video.title"></span> <em data-bind="video.titleAccent"></em></h2>
+          <p class="lede" data-bind="video.caption"></p>
+        </div>
+
+        <div class="film__visual">
+          <div class="film__frame" id="filmFrame">
+            <div class="film__screen">
+              <img class="film__poster" id="videoPoster" src="" alt="">
+              <video class="film__video" id="memoryVideo" playsinline controls preload="metadata" hidden></video>
+              <div class="film__sweep" aria-hidden="true"></div>
+              <div class="film__vignette" aria-hidden="true"></div>
+              <div class="film__now" aria-hidden="true"><span></span><span data-bind="video.playingLabel"></span></div>
+              <button class="film__play" id="videoPlay" type="button">
+                <span class="film__play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span>
+                <span class="film__play-text" data-bind="video.playLabel"></span>
+              </button>
+              <div class="film__label" id="videoLabel"></div>
+              <div class="film__progress" aria-hidden="true"><span id="videoProgressBar"></span></div>
+              <button class="film__replay" id="videoReplay" type="button" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v4h-4"/></svg>
+                <span data-bind="video.replayLabel"></span>
+              </button>
+            </div>
+          </div>
+          <p class="film__devnote" id="videoDevNote" hidden></p>
+        </div>
+
+        <!-- Sits after the frame on phones (the note appears right under the film
+             when it ends); on desktop CSS puts it back in the left column. -->
+        <div class="film__after">
+          <div class="film__note" id="videoNoteWrap" hidden>
+            <span class="film__note-mark" aria-hidden="true">✦</span>
+            <p id="videoNote"></p>
+          </div>
+          <div class="film__actions">
+            <button class="btn btn--primary btn--rise" id="videoContinue" type="button" hidden>
+              <span data-bind="video.button"></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · LETTER -->
+    <section class="scene scene--finale" id="scene-finale" data-scene="finale" aria-labelledby="finale-title" hidden>
+      <div class="letter-wrap" id="letterWrap">
+        <div class="letter">
+          <p class="eyebrow eyebrow--left"><span></span><span data-bind="letter.eyebrow"></span><span></span></p>
+          <h2 class="display display--left letter__title" id="finale-title" tabindex="-1"><span data-bind="letter.title"></span> <em data-bind="letter.titleAccent"></em></h2>
+          <p class="letter__salutation" id="letterSalutation"></p>
+          <div class="letter__body" id="letterBody"></div>
+          <div class="letter__signoff">
+            <p class="letter__closing" id="letterClosing"></p>
+            <p class="letter__signature" id="letterSignature"></p>
+          </div>
+          <p class="letter__ps" id="letterPs"></p>
+        </div>
+        <div class="finale__cta">
+          <p class="finale__prompt" data-bind="finale.prompt"></p>
+          <button class="btn btn--wish" id="wishBtn" type="button">
+            <span class="btn__spark" aria-hidden="true">✦</span>
+            <span data-bind="finale.wishButton"></span>
+            <span class="btn__spark" aria-hidden="true">✦</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MEMORY LIGHTBOX -->
+  <div class="lightbox" id="memoryModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="lightbox__backdrop" data-lightbox-close></div>
+    <figure class="lightbox__card">
+      <button class="lightbox__close" id="lightboxClose" type="button" aria-label="Close memory">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="lightbox__photo"><img id="lightboxImg" src="" alt=""></div>
+      <figcaption class="lightbox__copy">
+        <p class="lightbox__date" id="lightboxDate"></p>
+        <h3 class="lightbox__title" id="lightboxTitle"></h3>
+        <p class="lightbox__caption" id="lightboxCaption"></p>
+      </figcaption>
+    </figure>
+  </div>
+
+  <!-- FINALE REVEAL -->
+  <div class="reveal" id="finaleReveal" hidden>
+    <div class="reveal__inner">
+      <p class="eyebrow"><span></span><span data-bind="finale.eyebrow"></span><span></span></p>
+      <p class="reveal__year" id="revealYear"></p>
+      <h2 class="reveal__title" id="revealTitle" tabindex="-1"><span data-bind="finale.title"></span><br><em data-bind="finale.name"></em></h2>
+      <p class="reveal__wish" id="revealWish"></p>
+      <p class="reveal__signature" id="revealSignature"></p>
+      <button class="btn btn--ghost" id="replayBtn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v4h-4"/></svg>
+        <span data-bind="finale.replay"></span>
+      </button>
+    </div>
+    <div class="confetti-layer" id="confetti" aria-hidden="true"></div>
+  </div>
+
+  <div class="sr-only" id="live" aria-live="polite" aria-atomic="true"></div>
+  <noscript><p class="noscript">This little letter needs JavaScript switched on to open.</p></noscript>
+
+  <script src="content.js"></script>
+  <script src="js/sky.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

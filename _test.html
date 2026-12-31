@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>test harness</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; }
+  iframe { display: block; border: 0; background: #000; }
+</style>
+<iframe id="f"></iframe>
+<script>
+  var p = new URLSearchParams(location.search);
+  var f = document.getElementById('f');
+  f.style.width = (p.get('w') || 390) + 'px';
+  f.style.height = (p.get('h') || 844) + 'px';
+  f.src = p.get('src') || 'index.html';
+</script>
